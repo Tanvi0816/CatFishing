@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishBuster</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>PhishBuster</h1>
+    <p>Rule-Based Phishing Detection System</p>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Enter URL (https://...)" required>
+        <br><br>
+        <button type="submit">Check URL</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><b>URL:</b> {{ result.url }}</p>
+        <p><b>Risk Score:</b> {{ result.risk }}%</p>
+        <p><b>Status:</b> {{ result.status }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
